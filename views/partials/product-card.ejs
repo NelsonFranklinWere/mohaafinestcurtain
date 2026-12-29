@@ -1,0 +1,12 @@
+<div class="product-card" data-product-id="<%= p.id %>" data-product-name="<%= p.name %>" data-product-price="<%= p.price || '' %>">
+                        <a class="product-image" href="<%= p.path %>">
+                            <img src="/images/compressed/<%= p.slug %>_thumb.webp" alt="<%= p.name %> in Nairobi" width="400" height="300"<% if (!eager) { %> loading="lazy"<% } %>>
+                        </a>
+                        <div class="product-content">
+                            <h3><a href="<%= p.path %>"><%= p.name %></a></h3>
+                            <p><%= p.description %></p>
+                            <a href="https://wa.me/<%= phoneIntl %>?text=<%= encodeURIComponent('I want to know more about ' + p.name) %>" class="whatsapp-btn" target="_blank">
+                                WhatsApp for Quote
+                            </a>
+                        </div>
+                    </div>

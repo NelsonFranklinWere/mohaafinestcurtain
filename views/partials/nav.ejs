@@ -1,0 +1,14 @@
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <img src="/images/logo.jpeg" alt="Mohaa Finest Curtains Logo" class="logo">
+                <span class="brand-name">Mohaa Finest Curtains</span>
+            </div>
+            <div class="nav-menu">
+                <% [['/', 'Home', 'home'], ['/collections', 'Collections', 'collections'], ['/services', 'Services', 'services'], ['/about', 'About', 'about'], ['/blog', 'Curtain Tips', 'blog'], ['/how-it-works', 'How It Works', 'how-it-works'], ['/gallery', 'Gallery', 'gallery'], ['/faq', 'FAQ', 'faq'], ['/contact', 'Contact', 'contact']].forEach(function (l) { %>
+                <a href="<%= l[0] %>" class="nav-link <%= currentPage === l[2] ? 'active' : '' %>"><%= l[1] %></a>
+                <% }) %>
+            </div>
+            <div class="mobile-menu-toggle"><span></span><span></span><span></span></div>
+        </div>
+    </nav>

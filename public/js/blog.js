@@ -37,15 +37,6 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     });
 
-    // Smooth scrolling for read more links
-    document.querySelectorAll('.read-more-link, .read-more-btn').forEach(link => {
-        link.addEventListener('click', function(e) {
-            e.preventDefault();
-            // For now, just show an alert - in production, this would link to individual blog posts
-            alert('Blog post detail page coming soon! Contact us for personalized advice instead.');
-        });
-    });
-
     // Add fade-in animation for filtered items
     const style = document.createElement('style');
     style.textContent = `

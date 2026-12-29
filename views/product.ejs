@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <%- include('partials/head') %>
+    <script type="application/ld+json"><%- jsonLd(structuredData) %></script>
+</head>
+<body>
+<%- include('partials/nav') %>
+    <main data-product-id="<%= product.id %>" data-product-name="<%= product.name %>" data-product-price="<%= product.price || '' %>">
+        <section class="landing-content">
+            <div class="container">
+                <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/collections">Collections</a> › <%= product.name %></nav>
+                <div class="landing-grid product-layout">
+                    <div class="landing-image">
+                        <img src="/images/compressed/<%= product.slug %>_web.jpg" alt="<%= product.name %> at Mohaa Finest Curtains, Eastleigh, Nairobi" fetchpriority="high">
+                    </div>
+                    <div class="landing-text">
+                        <h1><%= product.name %> in Nairobi</h1>
+                        <% if (product.price) { %><p class="product-price">From KES <%= product.price.toLocaleString('en-KE') %> <%= site.priceUnit %></p><% } %>
+                        <p><%= product.description %></p>
+                        <p><%= groupText %></p>
+                        <div class="cta-buttons product-cta">
+                            <a href="https://wa.me/<%= phoneIntl %>?text=<%= encodeURIComponent('Hi Mohaa Finest Curtains, I would like a quote for ' + product.name + ' ' + product.url) %>" class="btn btn-primary" target="_blank">WhatsApp for Quote</a>
+                            <a href="tel:+<%= phoneIntl %>" class="btn btn-secondary">Call <%= phone %></a>
+                        </div>
+                        <h2>How ordering works</h2>
+                        <p>Send us a photo of your window on WhatsApp or visit Shop S26, Moyale Mall, Eastleigh. We measure for free at your home or office in Nairobi, you choose the fabric and colour, then we make and install the curtains. It typically takes 3–7 days from measurement to installation.</p>
+                        <p>Not sure yet? See <a href="/blog/how-to-choose-curtains-nairobi">how to choose curtains for a Nairobi home</a> or read our <a href="/faq">FAQ</a>.</p>
+                    </div>
+                </div>
+                <h2 class="related-title">Similar styles</h2>
+                <div class="products-grid">
+                    <% related.forEach(function (p) { %>
+                    <%- include('partials/product-card', { p: p, eager: false }) %>
+                    <% }) %>
+                </div>
+            </div>
+        </section>
+    </main>
+<%- include('partials/footer') %>
+    <script src="/js/script.js"></script>
+</body>
+</html>

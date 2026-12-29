@@ -41,6 +41,14 @@ mohaa-finest-curtains/
 └── README.md             # This file
 ```
 
+## 📈 Tracking, catalog feed and blog
+
+- **Pixels:** set `META_PIXEL_ID`, `GA4_ID`, `GOOGLE_ADS_ID` and `GOOGLE_ADS_CONTACT_CONVERSION` in Vercel, or paste them into `data/site.js`. Nothing loads until an ID is set.
+- **Meta catalog feed:** `https://mohaafinestcurtains.co.ke/feeds/meta-catalog.xml`. Add it in Commerce Manager > Catalog > Data sources > Data feed > scheduled URL.
+- **Prices:** set `defaultPrice` in `data/site.js`, or `price` per product in `data/products.js`. Meta rejects items without a price.
+- **New blog post:** copy a block in `data/posts.js`, edit it, commit and deploy.
+- **Domain:** the site lives at `mohaafinestcurtains.co.ke` (no `www`). `www` must redirect to it.
+
 ## 🚀 Getting Started
 
 ### Prerequisites

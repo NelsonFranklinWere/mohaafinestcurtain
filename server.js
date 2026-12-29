@@ -3,14 +3,63 @@ const path = require('path');
 const app = express();
 const PORT = process.env.PORT || 3000;
 
-// SEO: Base URL for canonical, OG image, sitemap (set in production)
-const BASE_URL = process.env.BASE_URL || 'https://www.mohaafinestcurtains.co.ke';
+const siteData = require('./data/site');
+const posts = require('./data/posts').map(post => ({
+    ...post,
+    categoryLabel: {
+        'buying-guides': 'Buying Guide',
+        blackout: 'Blackout Curtains',
+        'decor-tips': 'Home Décor Tips',
+        office: 'Office & Hotel Curtains',
+        installation: 'Measurement'
+    }[post.category],
+    readMinutes: Math.max(1, Math.round(post.body.replace(/<[^>]+>/g, ' ').split(/\s+/).length / 200))
+}));
 
-// Shared data for all pages
-const siteData = {
-    phone: '0705155727',
-    phoneIntl: '254705155727'
+// The one public address of the site. It must be the host that actually answers:
+// www redirects here, so canonicals, sitemap and feed links never use www.
+const BASE_URL = (process.env.BASE_URL || 'https://mohaafinestcurtains.co.ke')
+    .replace('://www.', '://')
+    .replace(/\/+$/, '');
+
+// These two styles already have a full landing page, which is the one that should rank.
+const LANDING_PAGES = {
+    'blackout-curtains': '/blackout-curtains',
+    'sheer-curtains': '/sheer-curtains'
 };
+
+const products = require('./data/products').map(p => ({
+    ...p,
+    id: p.slug, // catalog ID, also sent with pixel events
+    path: `/collections/${p.slug}`,
+    url: `${BASE_URL}/collections/${p.slug}`,
+    image: `${BASE_URL}/images/${p.slug}.jpg`,
+    price: p.price || siteData.defaultPrice
+}));
+
+const GROUP_TEXT = {
+    fabric: 'We cut and sew to your window size, so you choose the colour, lining and heading. Come and feel the fabric at our Eastleigh showroom, or ask us to send photos of what is in stock.',
+    heading: 'This is a heading style, meaning the way the top of the curtain is made, so it can be sewn in most of the fabrics we stock. Tell us whether you have a rod or a track and we will advise if it fits.',
+    style: 'This is a look, not a single fabric. We help you match colour, texture and heading to your room, then make the curtains to your window size.'
+};
+
+const escapeXml = value => String(value).replace(/[<>&'"]/g, c => (
+    { '<': '&lt;', '>': '&gt;', '&': '&amp;', "'": '&apos;', '"': '&quot;' }[c]
+));
+
+app.disable('x-powered-by');
+app.locals.site = siteData;
+app.locals.products = products;
+app.locals.posts = posts;
+// Safe to print inside a <script> tag
+app.locals.jsonLd = data => JSON.stringify(data).replace(/</g, '\\u003c');
+
+const breadcrumbs = items => ({
+    '@type': 'BreadcrumbList',
+    itemListElement: items.map(([name, path], i) => ({
+        '@type': 'ListItem', position: i + 1, name, item: `${BASE_URL}${path}`
+    }))
+});
 
 function renderPage(res, view, opts) {
     const urlPath = opts.canonicalPath || (view === 'index' ? '/' : `/${view}`);
@@ -21,7 +70,8 @@ function renderPage(res, view, opts) {
         phoneIntl: siteData.phoneIntl,
         baseUrl: BASE_URL,
         canonicalUrl: urlPath === '/' ? BASE_URL : `${BASE_URL}${urlPath}`,
-        ogImage: `${BASE_URL}/images/logo.jpeg`
+        ogType: opts.ogType || 'website',
+        ogImage: opts.ogImage || `${BASE_URL}/images/logo.jpeg`
     });
 }
 
@@ -31,7 +81,6 @@ app.set('views', path.join(__dirname, 'views'));
 
 // ----- SEO: Sitemap & Robots (before static so dynamic routes take precedence)
 app.get('/sitemap.xml', (req, res) => {
-    const lastmod = new Date().toISOString().split('T')[0];
     const pages = [
         { path: '', priority: '1.0', changefreq: 'weekly' },
         { path: '/blackout-curtains', priority: '0.95', changefreq: 'monthly' },
@@ -44,14 +93,16 @@ app.get('/sitemap.xml', (req, res) => {
         { path: '/blog', priority: '0.8', changefreq: 'weekly' },
         { path: '/how-it-works', priority: '0.8', changefreq: 'monthly' },
         { path: '/gallery', priority: '0.9', changefreq: 'weekly' },
-        { path: '/contact', priority: '0.9', changefreq: 'monthly' }
+        { path: '/contact', priority: '0.9', changefreq: 'monthly' },
+        ...products.filter(p => !LANDING_PAGES[p.slug]).map(p => ({ path: p.path, priority: '0.7', changefreq: 'monthly' })),
+        ...posts.map(p => ({ path: `/blog/${p.slug}`, priority: '0.7', changefreq: 'monthly', lastmod: p.date }))
     ];
     res.type('application/xml');
     res.send(`<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${pages.map(p => `  <url>
-    <loc>${BASE_URL}${p.path}</loc>
-    <lastmod>${lastmod}</lastmod>
+    <loc>${BASE_URL}${p.path}</loc>${p.lastmod ? `
+    <lastmod>${p.lastmod}</lastmod>` : ''}
     <changefreq>${p.changefreq}</changefreq>
     <priority>${p.priority}</priority>
   </url>`).join('\n')}
@@ -67,6 +118,35 @@ Sitemap: ${BASE_URL}/sitemap.xml
 `);
 });
 
+// ----- Product catalog feed for Meta Commerce Manager (also valid for Google Merchant Center)
+app.get('/feeds/meta-catalog.xml', (req, res) => {
+    const items = products.map(p => `    <item>
+      <g:id>${escapeXml(p.id)}</g:id>
+      <g:title>${escapeXml(p.name)}</g:title>
+      <g:description>${escapeXml(p.description)}</g:description>
+      <g:link>${escapeXml(p.url)}</g:link>
+      <g:image_link>${escapeXml(p.image)}</g:image_link>
+      <g:availability>in stock</g:availability>
+      <g:condition>new</g:condition>${p.price ? `
+      <g:price>${p.price.toFixed(2)} KES</g:price>` : ''}
+      <g:brand>Mohaa Finest Curtains</g:brand>
+      <g:product_type>Curtains &gt; ${escapeXml(p.name)}</g:product_type>
+      <g:google_product_category>Home &amp; Garden &gt; Decor &gt; Window Treatments &gt; Curtains &amp; Drapes</g:google_product_category>
+      <g:custom_label_0>${escapeXml(p.group)}</g:custom_label_0>
+    </item>`).join('\n');
+    res.type('application/xml');
+    res.set('Cache-Control', 'public, max-age=3600');
+    res.send(`<?xml version="1.0" encoding="UTF-8"?>
+<rss xmlns:g="http://base.google.com/ns/1.0" version="2.0">
+  <channel>
+    <title>Mohaa Finest Curtains</title>
+    <link>${BASE_URL}</link>
+    <description>Curtains made to measure in Eastleigh, Nairobi</description>
+${items}
+  </channel>
+</rss>`);
+});
+
 // Middleware
 app.use(express.static(path.join(__dirname, 'public')));
 app.use(express.urlencoded({ extended: true }));
@@ -78,7 +158,7 @@ app.use(express.json());
 // Routes
 app.get('/', (req, res) => {
     renderPage(res, 'index', {
-        title: 'Custom Curtains Nairobi | Luxury Drapery Kenya',
+        title: 'Curtains in Nairobi | Curtain Shop Eastleigh | Mohaa Finest',
         description: 'Custom curtains & luxury drapery in Nairobi from Eastleigh\'s trusted showroom. Free measurement, expert fitting & premium fabrics at Moyale Mall. WhatsApp today.',
         keywords: 'custom curtains Nairobi, luxury drapery Kenya, best curtains Nairobi, curtain shop Eastleigh, Mohaa Finest Curtains, premium window treatments Nairobi'
     });
@@ -134,9 +214,78 @@ app.get('/contact', (req, res) => {
 
 app.get('/collections', (req, res) => {
     renderPage(res, 'collections', {
-        title: 'Sheer Curtains Nairobi | Blackout Drapes Eastleigh',
-        description: 'Browse sheer curtains, blackout drapes & custom fabrics at Mohaa Finest Curtains, Eastleigh. 44+ styles, free measurement & installation across Nairobi.',
+        title: 'Curtain Collections & Designs in Nairobi | Mohaa Finest',
+        description: 'Browse 44 curtain designs at Mohaa Finest Curtains, Eastleigh: Turkish, velvet, jacquard, linen, sheer and more. Free measurement & installation across Nairobi.',
         keywords: 'sheer curtains Nairobi, blackout drapes Eastleigh, curtain collections Nairobi, custom curtains Kenya, Mohaa Finest Curtains'
+    });
+});
+
+app.get('/collections/:slug', (req, res, next) => {
+    const product = products.find(p => p.slug === req.params.slug);
+    if (!product) return next();
+    const i = products.indexOf(product);
+    const sameGroup = [...products.slice(i + 1), ...products.slice(0, i)].filter(p => p.group === product.group);
+    const graph = [breadcrumbs([['Home', ''], ['Collections', '/collections'], [product.name, product.path]])];
+    // Google only accepts Product markup that carries an offer, so it waits for a price.
+    if (product.price) {
+        graph.push({
+            '@type': 'Product',
+            name: product.name,
+            sku: product.id,
+            description: product.description,
+            image: product.image,
+            brand: { '@type': 'Brand', name: 'Mohaa Finest Curtains' },
+            offers: {
+                '@type': 'Offer',
+                url: product.url,
+                price: product.price,
+                priceCurrency: 'KES',
+                availability: 'https://schema.org/InStock',
+                itemCondition: 'https://schema.org/NewCondition'
+            }
+        });
+    }
+    renderPage(res, 'product', {
+        title: `${product.name} Nairobi | Mohaa Finest Curtains`,
+        description: `${product.description} Made to measure in Eastleigh, Nairobi.`,
+        currentPage: 'collections',
+        canonicalPath: LANDING_PAGES[product.slug] || product.path,
+        ogImage: product.image,
+        product,
+        groupText: GROUP_TEXT[product.group],
+        related: sameGroup.slice(0, 5),
+        structuredData: { '@context': 'https://schema.org', '@graph': graph }
+    });
+});
+
+app.get('/blog/:slug', (req, res, next) => {
+    const post = posts.find(p => p.slug === req.params.slug);
+    if (!post) return next();
+    renderPage(res, 'blog-post', {
+        title: post.title,
+        description: post.description,
+        currentPage: 'blog',
+        canonicalPath: `/blog/${post.slug}`,
+        ogType: 'article',
+        ogImage: `${BASE_URL}${post.image}`,
+        post,
+        morePosts: posts.filter(p => p !== post).slice(0, 4),
+        structuredData: {
+            '@context': 'https://schema.org',
+            '@graph': [
+                breadcrumbs([['Home', ''], ['Curtain Tips', '/blog'], [post.title, `/blog/${post.slug}`]]),
+                {
+                    '@type': 'BlogPosting',
+                    headline: post.title,
+                    description: post.description,
+                    image: `${BASE_URL}${post.image}`,
+                    datePublished: post.date,
+                    mainEntityOfPage: `${BASE_URL}/blog/${post.slug}`,
+                    author: { '@id': `${BASE_URL}/#organization` },
+                    publisher: { '@id': `${BASE_URL}/#organization` }
+                }
+            ]
+        }
     });
 });
 

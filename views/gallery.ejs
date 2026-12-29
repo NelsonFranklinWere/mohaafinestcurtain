@@ -11,8 +11,8 @@
     <meta name="language" content="English">
     <meta name="geo.region" content="KE-30">
     <meta name="geo.placename" content="Eastleigh, Nairobi">
-    <meta name="geo.position" content="-1.2767;36.8219">
-    <meta name="ICBM" content="-1.2767, 36.8219">
+    <meta name="geo.position" content="-1.2755;36.8485">
+    <meta name="ICBM" content="-1.2755, 36.8485">
     <link rel="canonical" href="<%= canonicalUrl %>">
 
     <!-- Open Graph / Facebook -->
@@ -35,6 +35,7 @@
     <link rel="stylesheet" href="/css/styles.css">
     <link rel="icon" href="/images/logo.jpeg" type="image/jpeg">
     <%- include('partials/json-ld') %>
+    <%- include('partials/tracking') %>
 </head>
 <body>
     <!-- Navigation -->
@@ -89,9 +90,9 @@
             <div class="gallery-grid">
                 <div class="gallery-item" data-category="living-room">
                     <picture>
-                        <source srcset="/images/compressed/WhatsApp_Image_2026-01-25_at_22.42.56_web.avif" type="image/avif">
-                        <source srcset="/images/compressed/WhatsApp_Image_2026-01-25_at_22.42.56_web.webp" type="image/webp">
-                        <img src="/images/compressed/WhatsApp_Image_2026-01-25_at_22.42.56_web.jpg" alt="Elegant living room with sheer curtains" loading="lazy">
+                        <source srcset="/images/compressed/WhatsApp%20Image%202026-01-25%20at%2022.42.56_web.avif" type="image/avif">
+                        <source srcset="/images/compressed/WhatsApp%20Image%202026-01-25%20at%2022.42.56_web.webp" type="image/webp">
+                        <img src="/images/compressed/WhatsApp%20Image%202026-01-25%20at%2022.42.56_web.jpg" alt="Elegant living room with sheer curtains" loading="lazy">
                     </picture>
                     <div class="gallery-overlay">
                         <h3>Modern Living Room</h3>
@@ -132,9 +133,9 @@
                 </div>
                 <div class="gallery-item" data-category="bedroom">
                     <picture>
-                        <source srcset="/images/compressed/WhatsApp_Image_2026-01-25_at_22.41.57_web.avif" type="image/avif">
-                        <source srcset="/images/compressed/WhatsApp_Image_2026-01-25_at_22.41.57_web.webp" type="image/webp">
-                        <img src="/images/compressed/WhatsApp_Image_2026-01-25_at_22.41.57_web.jpg" alt="Cozy bedroom with thermal curtains" loading="lazy">
+                        <source srcset="/images/compressed/WhatsApp%20Image%202026-01-25%20at%2022.41.57_web.avif" type="image/avif">
+                        <source srcset="/images/compressed/WhatsApp%20Image%202026-01-25%20at%2022.41.57_web.webp" type="image/webp">
+                        <img src="/images/compressed/WhatsApp%20Image%202026-01-25%20at%2022.41.57_web.jpg" alt="Cozy bedroom with thermal curtains" loading="lazy">
                     </picture>
                     <div class="gallery-overlay">
                         <h3>Cozy Bedroom</h3>
@@ -213,9 +214,9 @@
             <div class="gallery-grid">
                 <div class="gallery-item" data-category="custom">
                     <picture>
-                        <source srcset="/images/compressed/WhatsApp_Image_2026-01-25_at_22.42.57_web.avif" type="image/avif">
-                        <source srcset="/images/compressed/WhatsApp_Image_2026-01-25_at_22.42.57_web.webp" type="image/webp">
-                        <img src="/images/compressed/WhatsApp_Image_2026-01-25_at_22.42.57_web.jpg" alt="Bespoke curtain design with unique patterns" loading="lazy">
+                        <source srcset="/images/compressed/WhatsApp%20Image%202026-01-25%20at%2022.42.57_web.avif" type="image/avif">
+                        <source srcset="/images/compressed/WhatsApp%20Image%202026-01-25%20at%2022.42.57_web.webp" type="image/webp">
+                        <img src="/images/compressed/WhatsApp%20Image%202026-01-25%20at%2022.42.57_web.jpg" alt="Bespoke curtain design with unique patterns" loading="lazy">
                     </picture>
                     <div class="gallery-overlay">
                         <h3>Bespoke Design</h3>
@@ -265,9 +266,9 @@
             </div>
             <div class="process-step">
                 <picture>
-                    <source srcset="/images/compressed/IMG_7552.PNG_web.avif" type="image/avif">
-                    <source srcset="/images/compressed/IMG_7552.PNG_web.webp" type="image/webp">
-                    <img src="/images/compressed/IMG_7552.PNG_web.jpg" alt="Professional installation in progress" loading="lazy">
+                    <source srcset="/images/compressed/IMG_7552_web.avif" type="image/avif">
+                    <source srcset="/images/compressed/IMG_7552_web.webp" type="image/webp">
+                    <img src="/images/compressed/IMG_7552_web.jpg" alt="Professional installation in progress" loading="lazy">
                 </picture>
                 <h3>Clean Installation</h3>
                 <p>Skilled technicians handle the installation</p>
@@ -508,6 +509,9 @@ document.addEventListener('DOMContentLoaded', function() {
                         <li><a href="/services#installation">Professional Installation</a></li>
                         <li><a href="/services#custom">Custom Curtains</a></li>
                         <li><a href="/services#commercial">Office & Hotel Curtains</a></li>
+                        <li><a href="/blackout-curtains">Blackout Curtains</a></li>
+                        <li><a href="/sheer-curtains">Sheer Curtains</a></li>
+                        <li><a href="/office-blinds">Office Blinds</a></li>
                     </ul>
                 </div>
                 <div class="footer-section">

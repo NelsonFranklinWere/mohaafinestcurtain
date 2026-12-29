@@ -11,8 +11,8 @@
     <meta name="language" content="English">
     <meta name="geo.region" content="KE-30">
     <meta name="geo.placename" content="Eastleigh, Nairobi">
-    <meta name="geo.position" content="-1.2767;36.8219">
-    <meta name="ICBM" content="-1.2767, 36.8219">
+    <meta name="geo.position" content="-1.2755;36.8485">
+    <meta name="ICBM" content="-1.2755, 36.8485">
     <link rel="canonical" href="<%= canonicalUrl %>">
 
     <!-- Open Graph / Facebook -->
@@ -40,6 +40,7 @@
     <meta property="business:contact_data:country_name" content="Kenya">
     <meta property="business:contact_data:phone_number" content="+<%= phoneIntl %>">
     <%- include('partials/json-ld') %>
+    <%- include('partials/tracking') %>
 </head>
 <body>
     <!-- Navigation -->
@@ -92,13 +93,13 @@
         <div class="carousel-slide">
             <img src="/images/IMG_6791.JPG.jpeg" alt="Professional curtain showroom at Moyale Mall">
             <div class="hero-overlay">
-                <h1 class="hero-title">Curtains ? Think Mohaa Finest</h1>
+                <h2 class="hero-title">Curtains? Think Mohaa Finest</h2>
                 <p class="hero-subtitle">Located at Moyale Mall Shop S26 — Your trusted partner for all curtain needs.</p>
                 <div class="hero-buttons">
                     <a href="https://wa.me/<%= phoneIntl %>?text=I%20want%20to%20visit%20your%20shop%20at%20Moyale%20Mall" class="btn btn-primary" target="_blank">
                         Visit Our Showroom
                     </a>
-                    <a href="tel:+254705152757" class="btn btn-secondary" target="_blank">
+                    <a href="https://maps.google.com/?q=Moyale+Mall+Eastleigh+Nairobi+Kenya" class="btn btn-secondary" target="_blank">
                         Get Directions
                     </a>
                 </div>
@@ -202,7 +203,7 @@
                 <div class="product-content">
                     <h3>Sheer Curtains</h3>
                     <p>Light, elegant curtains that allow natural light while adding beauty.</p>
-                    <a href="tel:+254705152757" class="btn btn-primary whatsapp-btn" target="_blank">
+                    <a href="https://wa.me/<%= phoneIntl %>?text=Hi%20Mohaa%20Finest%20Curtains,%20I%20want%20to%20get%20a%20quote%20for%20Sheer%20Curtains" class="btn btn-primary whatsapp-btn" target="_blank">
                         Get Quote
                     </a>
                 </div>
@@ -290,12 +291,12 @@
     <div class="container">
         <h2>Our Work Speaks for Itself</h2>
         <div class="gallery-grid">
-            <img src="/images/IMG_6791.JPG.jpeg" alt="Beautiful curtain installation in living room">
-            <img src="/images/IMG_6792.JPG.jpeg" alt="Modern bedroom with blackout curtains">
-            <img src="/images/IMG_6793.JPG.jpeg" alt="Office space with professional curtains">
-            <img src="/images/IMG_6794.JPG.jpeg" alt="Curtain showroom display">
-            <img src="/images/IMG_6795.JPG.jpeg" alt="Custom curtain measurement service">
-            <img src="/images/IMG_6801.JPG.jpeg" alt="Professional curtain installation in progress">
+            <img loading="lazy" src="/images/IMG_6791.JPG.jpeg" alt="Beautiful curtain installation in living room">
+            <img loading="lazy" src="/images/IMG_6792.JPG.jpeg" alt="Modern bedroom with blackout curtains">
+            <img loading="lazy" src="/images/IMG_6793.JPG.jpeg" alt="Office space with professional curtains">
+            <img loading="lazy" src="/images/IMG_6794.JPG.jpeg" alt="Curtain showroom display">
+            <img loading="lazy" src="/images/IMG_6795.JPG.jpeg" alt="Custom curtain measurement service">
+            <img loading="lazy" src="/images/IMG_6801.JPG.jpeg" alt="Professional curtain installation in progress">
         </div>
         <a href="/gallery" class="btn btn-primary">View Full Gallery</a>
     </div>

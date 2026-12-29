@@ -64,14 +64,6 @@ document.addEventListener('DOMContentLoaded', function() {
         observer.observe(section);
     });
 
-    // WhatsApp button click tracking (for analytics if needed)
-    document.querySelectorAll('a[href*="wa.me"]').forEach(link => {
-        link.addEventListener('click', function() {
-            // Could add analytics tracking here
-            console.log('WhatsApp link clicked:', this.href);
-        });
-    });
-
     // WhatsApp Popup Functionality
     const whatsappPopup = document.getElementById('whatsapp-popup');
     const popupClose = document.querySelector('.popup-close');
