@@ -12,7 +12,7 @@ module.exports = {
 
     tracking: {
         // Meta Events Manager > Data sources > dataset (pixel) ID, digits only
-        metaPixelId: clean(process.env.META_PIXEL_ID || '', /^\d{10,20}$/),
+        metaPixelId: clean(process.env.META_PIXEL_ID || '3599650136884304', /^\d{10,20}$/),
         // Google Analytics 4 measurement ID, e.g. G-ABC123DEF4
         ga4Id: clean(process.env.GA4_ID || '', /^G-[A-Z0-9]+$/),
         // Google Ads tag ID, e.g. AW-123456789
@@ -27,5 +27,10 @@ module.exports = {
     // Starting price in KES used for every product without its own price in data/products.js.
     // It is shown on the product page and sent in the catalog feed, so it must be real.
     defaultPrice: null,
+
+    // Real starting price in KES sent only in the Meta catalog feeds, not shown on the website.
+    // Meta may still show it to shoppers in catalog ads or a shop. A product can have its
+    // own catalogPrice in data/products.js. Leave null to send no price.
+    defaultCatalogPrice: null,
     priceUnit: 'per metre'
 };

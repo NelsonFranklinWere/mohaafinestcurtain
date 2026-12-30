@@ -45,7 +45,7 @@ mohaa-finest-curtains/
 
 - **Pixels:** set `META_PIXEL_ID`, `GA4_ID`, `GOOGLE_ADS_ID` and `GOOGLE_ADS_CONTACT_CONVERSION` in Vercel, or paste them into `data/site.js`. Nothing loads until an ID is set.
 - **Meta catalog feed:** `https://mohaafinestcurtains.co.ke/feeds/meta-catalog.csv` (the same catalog is at `/feeds/meta-catalog.xml`). Add it in Commerce Manager > Catalog > Data sources > Data feed > scheduled URL.
-- **Prices:** set `defaultPrice` in `data/site.js`, or `price` per product in `data/products.js`. Meta rejects items without a price.
+- **Prices:** set `defaultPrice` in `data/site.js`, or `price` per product in `data/products.js`. Meta strongly recommends a price on every item. To send a price to Meta without showing it on the website, use `defaultCatalogPrice` or `catalogPrice` instead.
 - **New blog post:** copy a block in `data/posts.js`, edit it, commit and deploy.
 - **Domain:** the site lives at `mohaafinestcurtains.co.ke` (no `www`). `www` must redirect to it.
 

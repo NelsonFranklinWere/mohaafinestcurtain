@@ -34,7 +34,9 @@ const products = require('./data/products').map(p => ({
     path: `/collections/${p.slug}`,
     url: `${BASE_URL}/collections/${p.slug}`,
     image: `${BASE_URL}/images/${p.slug}.jpg`,
-    price: p.price || siteData.defaultPrice
+    price: p.price || siteData.defaultPrice,
+    // Feeds only: never pass this to a page
+    feedPrice: p.price || siteData.defaultPrice || p.catalogPrice || siteData.defaultCatalogPrice
 }));
 
 const GROUP_TEXT = {
@@ -127,8 +129,8 @@ app.get('/feeds/meta-catalog.xml', (req, res) => {
       <g:link>${escapeXml(p.url)}</g:link>
       <g:image_link>${escapeXml(p.image)}</g:image_link>
       <g:availability>in stock</g:availability>
-      <g:condition>new</g:condition>${p.price ? `
-      <g:price>${p.price.toFixed(2)} KES</g:price>` : ''}
+      <g:condition>new</g:condition>${p.feedPrice ? `
+      <g:price>${p.feedPrice.toFixed(2)} KES</g:price>` : ''}
       <g:brand>Mohaa Finest Curtains</g:brand>
       <g:product_type>Curtains &gt; ${escapeXml(p.name)}</g:product_type>
       <g:google_product_category>Home &amp; Garden &gt; Decor &gt; Window Treatments &gt; Curtains &amp; Drapes</g:google_product_category>
@@ -155,7 +157,7 @@ app.get('/feeds/meta-catalog.csv', (req, res) => {
         description: p => p.description,
         availability: () => 'in stock',
         condition: () => 'new',
-        price: p => (p.price ? `${p.price.toFixed(2)} KES` : ''),
+        price: p => (p.feedPrice ? `${p.feedPrice.toFixed(2)} KES` : ''),
         link: p => p.url,
         image_link: p => p.image,
         brand: () => 'Mohaa Finest Curtains',

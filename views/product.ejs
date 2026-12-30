@@ -5,6 +5,7 @@
     <script type="application/ld+json"><%- jsonLd(structuredData) %></script>
 </head>
 <body>
+    <%- include('partials/pixel-noscript') %>
 <%- include('partials/nav') %>
     <main data-product-id="<%= product.id %>" data-product-name="<%= product.name %>" data-product-price="<%= product.price || '' %>">
         <section class="landing-content">
