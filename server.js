@@ -147,6 +147,30 @@ ${items}
 </rss>`);
 });
 
+// Same catalog as a CSV file, using Meta's column names
+app.get('/feeds/meta-catalog.csv', (req, res) => {
+    const columns = {
+        id: p => p.id,
+        title: p => p.name,
+        description: p => p.description,
+        availability: () => 'in stock',
+        condition: () => 'new',
+        price: p => (p.price ? `${p.price.toFixed(2)} KES` : ''),
+        link: p => p.url,
+        image_link: p => p.image,
+        brand: () => 'Mohaa Finest Curtains',
+        google_product_category: () => 'Home & Garden > Decor > Window Treatments > Curtains & Drapes',
+        product_type: p => `Curtains > ${p.name}`,
+        custom_label_0: p => p.group
+    };
+    const cell = value => `"${String(value).replace(/"/g, '""')}"`;
+    const rows = products.map(p => Object.values(columns).map(get => cell(get(p))).join(','));
+    res.type('text/csv');
+    res.set('Content-Disposition', 'inline; filename="meta-catalog.csv"');
+    res.set('Cache-Control', 'public, max-age=3600');
+    res.send([Object.keys(columns).join(','), ...rows].join('\r\n') + '\r\n');
+});
+
 // Middleware
 app.use(express.static(path.join(__dirname, 'public')));
 app.use(express.urlencoded({ extended: true }));

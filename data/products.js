@@ -1,8 +1,8 @@
 // One entry per curtain style. This list drives /collections, each product page,
-// the sitemap and the Meta/Google catalog feed (/feeds/meta-catalog.xml).
+// the sitemap and the Meta/Google catalog feed (/feeds/meta-catalog.csv and .xml).
 //
 // price: starting price in KES as a plain number (e.g. 1200). While it is null the
-//        product uses defaultPrice from data/site.js. Meta rejects items with no price.
+//        product uses defaultPrice from data/site.js. Meta strongly recommends a price on every item.
 // The photo is public/images/<slug>.jpg, with small copies in public/images/compressed
 // (<slug>_medium.webp and <slug>_web.webp, made by compress-images.js).
 module.exports = [
